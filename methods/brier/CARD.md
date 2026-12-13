@@ -36,6 +36,8 @@ clarent brier score
 `log` and `resolve` append one line each; `score` prints the resolved count, the Brier score, the base-rate
 predictor's score, a calibration table by probability bin, and whether the count is high enough to conclude
 anything. `--format json` and `--out` are available; exit 2 means the input was rejected.
+Use `--lang en|es` to choose the output language. The default is `$CLARENT_LANG` or English. JSON fields and
+ledger values such as `yes` and `no` stay the same in either language.
 
 ```
 Too few resolved predictions to conclude: 12 resolved, need >= 20.
@@ -85,8 +87,11 @@ Murphy decomposition: reliability 0.117, resolution 0.005, uncertainty 0.188, re
   line at exactly 20 as the start of evidence, not proof.
 - **The base-rate significance test is also a Clarent constant**: `score` computes the per-prediction difference
   `d_i = (p_i - o_i)^2 - (b - o_i)^2` and uses a seeded percentile bootstrap (`seed = 42`, `1000` resamples,
-  `95%` confidence interval) on its mean. It reports "better than" only when the whole interval is below `0`,
-  "worse than" only when the whole interval is above `0`, and "no detectable difference from" otherwise.
+  `95%` confidence interval) on its mean. Each resample recomputes `b` from its own outcomes before taking the
+  mean, so the interval carries the uncertainty in the base rate as well as in the forecasts. The base rate is
+  still in-sample: the benchmark is the rate of this ledger, not one known in advance. It reports "better than"
+  only when the whole interval is below `0`, "worse than" only when the whole interval is above `0`, and "no
+  detectable difference from" otherwise.
 - **The decomposition is exact only when the forecasts within each bin are equal.** `reliability - resolution +
   uncertainty` equals the Brier score when every forecast in a bin is the same, whatever the outcomes; when the
   forecasts in a bin differ, the report shows the leftover as `residual`, which comes from their spread. It is
@@ -113,9 +118,13 @@ documented minimum count before a calibration claim. READMEs were not read, so t
 clarent brier score --ledger methods/brier/examples/ledger.synthetic.jsonl
 ```
 
-12 resolved, Brier 0.30 against 0.25 for always predicting the base rate: the ledger is worse than the trivial
-predictor, and the 80–100% bin said 85% and happened 25% of the time. That is overconfidence with a number
-attached, which is the point of the method.
+The Spanish version is `examples/ledger.synthetic.es.jsonl` (SYNTHETIC).
+
+```bash
+clarent --lang es brier score --ledger methods/brier/examples/ledger.synthetic.es.jsonl
+```
+
+Both ledgers have 12 resolutions, so the report shows the minimum-count warning in the selected language.
 
 ## Evaluation
 No eval and no performance claim. The arithmetic is the published score; what is unmeasured is whether keeping
