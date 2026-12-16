@@ -8,11 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `server.json` and an `mcp-name` marker in the README, so the MCP server can be listed in the official MCP Registry as `io.github.Joaquincuevas/clarent`; a `clarent-methods` alias of the `clarent` command so `uvx --from 'clarent-methods[mcp]' clarent-methods mcp` starts it.
 - `brier` speaks Spanish: `--lang en|es` and `CLARENT_LANG` for confirmations, the report and validation messages, plus a Spanish synthetic ledger; JSON output, ledger values and exit codes are unchanged, by [maoji-y](https://github.com/maoji-y) (#62, closes #41).
+- `delphi` (experimental): aggregates anonymous estimate rounds with median, IQR, range and IQR change, reports convergence against a required threshold and requires a next-round rationale from 1.5×IQR outliers, by [priyanshiranawat15](https://github.com/priyanshiranawat15) (#77, closes #46).
+- `carver` (experimental): ranks owned or authorized assets by reasoned 1–10 CARVER scores, reports dominant factors and ties, and checks whether any one-point change alters the top rank, by [priyanshiranawat15](https://github.com/priyanshiranawat15) (#78, closes #47).
 
 ### Changed
 
 - `brier`: the bootstrap behind the base-rate verdict recomputes the base rate in each resample, so the interval includes the uncertainty in the base rate; seed and resample count are unchanged, by [ktwu1997](https://github.com/ktwu1997) (#61, closes #60).
+- `redteam`: `skipped_classes` written as an object mapping classes to reasons is converted to the list form with a warning instead of refusing the whole findings file, and a wrong-typed value gets an accurate message, by [hunkyukang](https://github.com/hunkyukang) (#72, closes #26).
 
 ## [0.4.0] - 2026-12-08
 
